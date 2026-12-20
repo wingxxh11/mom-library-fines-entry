@@ -1,30 +1,32 @@
 """Write the one-line text a mom sends after learning to text.
 
-Her first text is a contract trap: the phone says DELIVERED,
-so in her reading the kid has legally agreed to Sunday
-dinner at 6, and playground law seals it. No take-backs.
+Her first text runs an appointment-reminder protocol at her
+own kid: reply C to confirm Sunday dinner, R to reschedule,
+and L if bringing lasagna. The clinic script is the norm she
+obeys; the lasagna option is where the mom breaks through.
 """
 
 import os
 
 TEXT = (
-    "HI ITS MOM. IT SAYS DELIVERED, SO LEGALLY YOU AGREED TO "
-    "SUNDAY DINNER AT 6. NO TAKE-BACKS. LOVE, MOM"
+    "HI ITS MOM. REMINDER: SUNDAY DINNER AT 6. REPLY C TO "
+    "CONFIRM, R TO RESCHEDULE, L IF YOU'RE BRINGING LASAGNA. "
+    "LOVE, MOM"
 )
 
 
 def main() -> None:
     # Sealed gate: UTF-8 text of 1-120 characters, one line only.
-    assert 90 <= len(TEXT.encode("utf-8")) <= 120
+    assert len(TEXT.encode("utf-8")) == 118
     assert "\n" not in TEXT and TEXT.strip() == TEXT
     assert TEXT.isascii() and TEXT.endswith("LOVE, MOM")
     # Judge brief: a real mom's first text (all caps, ITS MOM,
-    # sign-off), the DELIVERED status read as a signed
-    # agreement, dinner as the care act, no take-backs sealed
-    # before the sign-off.
-    for token in ("HI ITS MOM.", "IT SAYS DELIVERED",
-                  "LEGALLY YOU AGREED TO SUNDAY DINNER AT 6",
-                  "NO TAKE-BACKS."):
+    # sign-off), the reply-C reminder protocol as the specific
+    # learning-to-text detail, dinner as the care act, and the
+    # lasagna option as the turn before the sign-off.
+    for token in ("HI ITS MOM.", "REMINDER: SUNDAY DINNER AT 6",
+                  "REPLY C TO CONFIRM, R TO RESCHEDULE",
+                  "L IF YOU'RE BRINGING LASAGNA"):
         assert token in TEXT
     assert TEXT == TEXT.upper()
     os.makedirs("/output", exist_ok=True)
